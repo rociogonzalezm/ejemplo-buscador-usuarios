@@ -4,13 +4,14 @@ import Header from'./Header.jsx'
 
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [query, setQuery] = useState("")
+  console.log(query)
 
   return (
     <>
       <Header/>
       <h2 id="buscador">Buscador</h2>
-      <input id="query" type="text" placeholder="Texto a buscar" value={query}/>
+      <input id="query" type="text" onChange={(e)=> setQuery(e.target.value)} placeholder="Texto a buscar" value={query}/>
       <button id="botonsearch">Buscar</button>
     </>
   )
