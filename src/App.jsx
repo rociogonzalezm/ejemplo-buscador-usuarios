@@ -9,6 +9,9 @@ function App() {
   return (
     <>
       <Header/>
+      <h2 id="buscador"></h2>
+      <input id="query"></input>
+      <button id="botonsearch"></button>
     </>
   )
 }
