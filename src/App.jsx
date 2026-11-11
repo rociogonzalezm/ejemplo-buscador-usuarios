@@ -10,7 +10,7 @@ function App() {
     <>
       <Header/>
       <h2 id="buscador">Buscador</h2>
-      <input id="query" type="text" placeholder="Texto a buscar" />
+      <input id="query" type="text" placeholder="Texto a buscar" value={query}/>
       <button id="botonsearch">Buscar</button>
     </>
   )
