@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import './App.css'
-import Header from'./Header.jsx'
+import Header from './Header.jsx'
 import {mock1} from './constants/users.js'
+import Resultados from './Resultados.jsx'
 
 function App() {
   const [query, setQuery] = useState("")
