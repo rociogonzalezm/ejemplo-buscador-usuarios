@@ -9,7 +9,10 @@
   justify-content: center;
 }
 
-
+#resultados{
+  display: flex;
+  text-align: center;
+}
 
 
 .card {
