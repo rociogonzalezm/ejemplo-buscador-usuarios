@@ -11,12 +11,24 @@ function App() {
   console.log(query)
 
 
-  async function callServer(){
+  async function callServer(param){
     console.log("CLICK")
     if(CONFIG.use_server){
-      const response = await fetch(CONFIG.server_url);
-      const data = await response.json();
-      setResultado(data.users);
+      try{
+        if (param === "all"){
+          const response = await fetch(CONFIG.server_url + "?limit=" + CONFIG.num_items)
+          const data = await response.json();
+          setResultado(data.users);
+        }else{
+          const response = await fetch(`${CONFIG.server_url + "/search?q=" + query}`);
+          const data = await response.json();
+          setResultado(data.users);
+
+        }
+      }catch(error){
+        console.log(error)
+      }
+  
     }else{
       setResultado(mock1.users);
     }
@@ -31,7 +43,7 @@ function App() {
       <h2 id="buscador">Buscador</h2>
       <input id="query" type="text" onChange={(e)=> setQuery(e.target.value)} placeholder="Texto a buscar" value={query}/>
       <button id="botonsearch" onClick={()=> callServer()}>Buscar</button>
-      <button id="botonall" onClick={()=> callServer()}>Ver todos</button>
+      <button id="botonall" onClick={()=> callServer("all")}>Ver todos</button>
       {resultado && <Resultados resultado={resultado}/>}
     </>
   )
