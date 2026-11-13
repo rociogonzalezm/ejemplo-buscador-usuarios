@@ -11,9 +11,31 @@
 
 #resultados{
   display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  gap: 16px;
+  margin : 2px;
   text-align: center;
 }
 
+#resultados li {
+  list-style: none;
+  width: 200px;
+  border: 1px solid rgb(185, 222, 231);
+  border-radius: 10px;
+  padding: 13px;
+  gap :16 px;
+}
+
+#resultados li img{
+  width: 100px;
+  height: 100px;
+
+}
+
+#resultados li p{
+  overflow-wrap: anywhere;
+}
 
 .card {
   padding: 2em;

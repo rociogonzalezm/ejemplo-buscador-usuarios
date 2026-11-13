@@ -6,9 +6,10 @@ export default function Resultados({resultado}){
             {resultado.map((i)=>{
                 return(
                     <li key={i.id}>
-                        <p>Nombre : <b>{i.firstName}</b></p>
+                        <p>Nombre : <b>{i.firstName}</b><b> {i.lastName}</b></p>
                         <p>Correo : {i.email}</p>
-                        <p>Img : <img src={i.image} alt={"imagen del usuario " + i.firstName}/></p>
+                        <p>Img : </p>
+                        <img src={i.image} alt={"imagen del usuario " + i.firstName}/>
                     </li>
                 )
             })}
