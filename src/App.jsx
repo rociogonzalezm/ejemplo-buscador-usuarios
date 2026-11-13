@@ -3,6 +3,7 @@ import './App.css'
 import Header from './Header.jsx'
 import {mock1} from './constants/users.js'
 import Resultados from './Resultados.jsx'
+import CONFIG from "./config/config.js"
 
 function App() {
   const [query, setQuery] = useState("")
@@ -10,11 +11,19 @@ function App() {
   console.log(query)
 
 
-  function callServer(){
+  async function callServer(){
     console.log("CLICK")
-    setResultado(mock1.users)
-    console.log("resultados cargados")
+    if(CONFIG.use_server){
+      const response = await fetch(CONFIG.server_url);
+      const data = await response.json();
+      setResultado(data.users);
+    }else{
+      setResultado(mock1.users);
+    }
+    console.log("resultados cargados");
+    
   }
+  console.log(resultado)
 
   return (
     <>
