@@ -31,6 +31,7 @@ function App() {
       <h2 id="buscador">Buscador</h2>
       <input id="query" type="text" onChange={(e)=> setQuery(e.target.value)} placeholder="Texto a buscar" value={query}/>
       <button id="botonsearch" onClick={()=> callServer()}>Buscar</button>
+      <button id="botonall" onClick={()=> callServer()}>Ver todos</button>
       {resultado && <Resultados resultado={resultado}/>}
     </>
   )
