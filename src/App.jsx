@@ -14,7 +14,9 @@ function App() {
   async function callServer(param){
     console.log("CLICK")
     if(CONFIG.use_server){
+            /* MI INTENTO = VÁLIDO
       try{
+  
         if (param === "all"){
           const response = await fetch(CONFIG.server_url + "?limit=" + CONFIG.num_items)
           const data = await response.json();
@@ -23,12 +25,24 @@ function App() {
           const response = await fetch(`${CONFIG.server_url + "/search?q=" + query}`);
           const data = await response.json();
           setResultado(data.users);
-
         }
       }catch(error){
         console.log(error)
       }
-  
+  */
+    try{
+      let paramsQuery;
+      if(param === "all"){
+        paramsQuery = "?limit=" + CONFIG.num_items;
+      }else{
+        paramsQuery = "/search?q=" + query;
+      }
+      const response = await fetch(`${CONFIG.server_url}${paramsQuery}`);
+      const data = await response.json();
+      setResultado(data.users);
+      }catch(error){
+        console.log(error)
+      }
     }else{
       setResultado(mock1.users);
     }
