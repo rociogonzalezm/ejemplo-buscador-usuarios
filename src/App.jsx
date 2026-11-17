@@ -8,6 +8,7 @@ import CONFIG from "./config/config.js"
 function App() {
   const [query, setQuery] = useState("")
   const [resultado, setResultado] = useState(null)
+  const [error, setError] = useState(null)
   console.log(query)
 
 
@@ -41,6 +42,7 @@ function App() {
       const data = await response.json();
       setResultado(data.users);
       }catch(error){
+        SetError({descripcion: error.message})
         console.log(error)
       }
     }else{
@@ -54,7 +56,8 @@ function App() {
   return (
     <>
       <Header/>
-      <h2 id="buscador">Buscador</h2>
+      <h2 id="buscador">Buscador de usuarios</h2>
+      {error && <h1>Ha habido un error: {error.description}</h1>}
       <input id="query" type="text" onChange={(e)=> setQuery(e.target.value)} placeholder="Texto a buscar" value={query}/>
       <button id="botonsearch" onClick={()=> callServer()}>Buscar</button>
       <button id="botonall" onClick={()=> callServer("all")}>Ver todos</button>
