@@ -42,14 +42,15 @@ function App() {
       const response = await fetch(`${CONFIG.server_url}${paramsQuery}`);
       const data = await response.json();
       setResultado(data.users);
+      setError(null);
       }catch(error){
-        SetError({descripcion: error.message})
+        setError({description: error.message})
         console.log(error)
       }
     }else{
       setResultado(mock1.users);
+      setError(null);
     }
-    console.log("resultados cargados");
     
   }
   console.log(resultado)
