@@ -4,6 +4,7 @@ import Header from './Header.jsx'
 import {mock1} from './constants/users.js'
 import Resultados from './Resultados.jsx'
 import CONFIG from "./config/config.js"
+import Formulario from './Formulario.jsx'
 
 function App() {
   const [query, setQuery] = useState("")
@@ -58,8 +59,7 @@ function App() {
       <Header/>
       <h2 id="buscador">Buscador de usuarios</h2>
       {error && <h1>Ha habido un error: {error.description}</h1>}
-      <input id="query" type="text" onChange={(e)=> setQuery(e.target.value)} placeholder="Texto a buscar" value={query}/>
-      <button id="botonsearch" onClick={()=> callServer()}>Buscar</button>
+      <Formulario onCambio={setQuery} valor={query} llamadaServidor={callServer}/>
       <button id="botonall" onClick={()=> callServer("all")}>Ver todos</button>
       {resultado && <Resultados resultado={resultado}/>}
     </>
